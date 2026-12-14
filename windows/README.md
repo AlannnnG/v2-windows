@@ -2,7 +2,37 @@
 
 Unofficial community port of [agentnativeinc/v2](https://github.com/agentnativeinc/v2) · MIT · [中文使用指南](#中文使用指南)
 
-[Download Windows x64 / 下载预览版](https://github.com/AlannnnG/v2-windows/releases/tag/v0.1.0-preview.2) · [Known limitations / 已知限制](#known-limitations--已知限制)
+[Download Windows x64 / 下载预览版](https://github.com/AlannnnG/v2-windows/releases/tag/v0.1.0-preview.2) · [Known limitations / 已知限制](#limitations)
+
+## Why I made this port
+
+Hi, I’m AlannnnG. I’m a student and I’m new to GitHub. I wanted a way to try a different cut of a video without losing the one I liked. Then I came across [v2.video](https://v2.video). Being able to compare two edits and bring back an earlier version was exactly what I needed.
+
+At the time, I couldn’t find a native Windows build, so I tried porting v2 to my own PC. I’m sharing it in case it helps someone else.
+
+**This Windows port is free to download, use, modify and share under the MIT license.** Optional third-party services may charge their own fees.
+
+## 关于我和这个移植版
+
+大家好，我是 AlannnnG，一名在读学生，刚开始使用 GitHub。起初我只有一个简单的想法，想试试同一段视频的不同剪法，又舍不得丢掉之前喜欢的版本。后来我发现了 [v2.video](https://v2.video)，它能对比两版视频，还能随时恢复以前的剪辑，正好解决了我的问题。
+
+当时我没找到原生 Windows 版，就试着把它移植到自己的电脑上。现在把它分享出来，希望也能帮到其他 Windows 用户。
+
+**这个 Windows 移植版同样免费。** 欢迎按照 MIT 许可证下载、使用、修改和分享。可选的第三方服务可能另行收费。
+
+## Special thanks
+
+Thank you to [Riley Brown](https://x.com/rileybrown) for showing how he saves and compares edits in the [original v2.video announcement](https://x.com/rileybrown/status/2126431351914233943). That post inspired me to try this Windows port.
+
+Thank you to [@shreyg258](https://x.com/shreyg258) for building v2 with Riley, to Shreyansh Gupta for the [upstream commits](https://github.com/agentnativeinc/v2/commits/84d51af9047a6159c18c8f69d4e571481847bd8f/), and to Agent Native Inc. and all the [contributors](https://github.com/agentnativeinc/v2/graphs/contributors) for making [v2](https://github.com/agentnativeinc/v2) open source.
+
+## 特别致谢
+
+感谢 [Riley Brown](https://x.com/rileybrown) 在 [v2.video 发布原帖](https://x.com/rileybrown/status/2126431351914233943) 中演示如何保存和对比不同剪辑版本。这篇分享让我萌生了移植 Windows 版的想法。
+
+感谢与 Riley 共同开发 v2 的 [@shreyg258](https://x.com/shreyg258)、上游代码提交者 Shreyansh Gupta，以及 Agent Native Inc. 和所有贡献者。感谢你们开源 [v2 原项目](https://github.com/agentnativeinc/v2)，让这次移植成为可能。
+
+Copyright © 2026 Agent Native Inc. · [Original MIT license](https://github.com/agentnativeinc/v2/blob/84d51af9047a6159c18c8f69d4e571481847bd8f/LICENSE) · Unofficial community port / 非官方社区移植版
 
 ## Quick start
 
@@ -15,8 +45,6 @@ Unofficial community port of [agentnativeinc/v2](https://github.com/agentnativei
 
 Saves cover the project folder. Keep backups of your original media, including the hidden .git and .v2 directories when moving a project. Only open trusted projects. Check the files, media and prompts before running v2 push. Live cloud collaboration and plugin installation have not been verified on this port. Update manually by replacing both executables.
 
-Thanks to [Riley Brown’s launch post](https://x.com/rileybrown/status/2126431351914233943), [@shreyg258](https://x.com/shreyg258), Agent Native Inc. and the [upstream contributors](https://github.com/agentnativeinc/v2/graphs/contributors) for sharing v2 and the workflow behind it.
-
 ## 中文使用指南
 
 这是基于 [Agent Native Inc. 的 v2](https://github.com/agentnativeinc/v2) 的非官方 Windows x64 社区移植预览版。原版作者与贡献者见 [上游提交记录](https://github.com/agentnativeinc/v2/commits/main/)。基线为 [84d51af](https://github.com/agentnativeinc/v2/commit/84d51af9047a6159c18c8f69d4e571481847bd8f)。原版及本移植的源码采用 MIT 许可证，保留原始版权声明 © 2026 Agent Native Inc.。本项目与上游无官方隶属关系。
@@ -24,12 +52,6 @@ Thanks to [Riley Brown’s launch post](https://x.com/rileybrown/status/21264313
 v2 为视频项目保存每次修改。剪辑和渲染由你使用的剪辑软件或 Codex 配合 FFmpeg、Remotion 等工具完成。
 
 桌面启动器和本地预览页均支持简体中文和英文。首次打开默认英文，点击右上角 **中文** 即可切换，点击 **English** 可切回英文。启动器记住语言偏好，新开的预览页沿用启动器语言。网页也可独立切换。系统对话框和原生播放器控件跟随系统或浏览器语言。命令行和原始诊断信息保留原文。勾选「原始命令行输出」可查看未翻译的日志。
-
-## 特别致谢
-
-感谢 Riley Brown（[@rileybrown](https://x.com/rileybrown)）在 [v2.video 发布原帖](https://x.com/rileybrown/status/2126431351914233943) 中分享用 AI 剪辑、逐版保存和对比视频的工作流程。正是这篇介绍启发了我们把 v2 带到 Windows。
-
-特别感谢与 Riley 共同开发 v2 的 [@shreyg258](https://x.com/shreyg258)，以及 Agent Native Inc. 和[上游贡献者](https://github.com/agentnativeinc/v2/graphs/contributors) 开源 [v2 的源代码](https://github.com/agentnativeinc/v2)。本项目是独立维护的非官方 Windows 社区移植版。
 
 ## 第一次使用
 
@@ -65,6 +87,8 @@ v2 log
 v2 diff
 # 在命令行按 Ctrl+C 停止预览，再按需运行 v2 restore v1
 ~~~
+
+<a id="limitations"></a>
 
 ## Known limitations / 已知限制
 

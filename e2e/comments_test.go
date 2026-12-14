@@ -38,10 +38,21 @@ func TestCommentsReachTheAgentAndCloseOnSave(t *testing.T) {
 	clean(t, proj)
 
 	// From a subfolder too, the drawing's path is one the agent can open.
-	resolved, err := filepath.EvalSymlinks(proj)
+	// Windows may print a short directory alias. Check the file the agent can open.
+	out := mustRun(t, filepath.Join(proj, "src"), nil, "comments")
+	_, drawing, ok := strings.Cut(out, "drawing: ")
+	name, _, suffix := strings.Cut(drawing, " (that frame,")
+	if !ok || !suffix || !filepath.IsAbs(name) {
+		t.Fatalf("missing absolute drawing path in %q", out)
+	}
+	actual, err := os.Stat(name)
 	must(t, err)
-	out, _ := v2(t, filepath.Join(proj, "src"), nil, "comments")
-	for _, want := range []string{"c1 on v1 at 0:13.2: make this card bigger", "drawing: " + filepath.Join(resolved, ".v2/comments/c1.png"), "c2 on v1 at 0:24: hold the branch"} {
+	expected, err := os.Stat(filepath.Join(proj, ".v2/comments/c1.png"))
+	must(t, err)
+	if !os.SameFile(actual, expected) {
+		t.Fatalf("wrong drawing file: %s", name)
+	}
+	for _, want := range []string{"c1 on v1 at 0:13.2: make this card bigger", "c2 on v1 at 0:24: hold the branch"} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("comments output lacks %q:\n%s", want, out)
 		}
