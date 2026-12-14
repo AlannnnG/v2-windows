@@ -1,18 +1,18 @@
 > **Windows 10/11 · x64 · English / 简体中文**<br>
-> Choose **v2-windows-x64-preview2.zip** under **Assets** to run the app.<br>
-> 使用软件请下载 **v2-windows-x64-preview2.zip**，解压后打开 **V2-Studio.exe**。右上角可切换中文。
+> Choose **v2.video-windows-x64-preview2.zip** under **Assets** to run the app.<br>
+> 使用软件请下载 **v2.video-windows-x64-preview2.zip**，解压后打开 **v2.video-Windows.exe**。右上角可切换中文。
 
 | Asset / 文件 | Contents / 用途 |
 | --- | --- |
-| `v2-windows-x64-preview2.zip` | Desktop launcher, CLI, guide and licenses · 启动器、命令行、指南和许可 |
-| `v2-windows-x64-preview2.zip.sha256` | Windows package checksum · 下载校验 |
-| `v2-windows-source-preview2.zip` | Source snapshot for developers · 开发者源码 |
+| `v2.video-windows-x64-preview2.zip` | Desktop launcher, CLI, guide and licenses · 启动器、命令行、指南和许可 |
+| `v2.video-windows-x64-preview2.zip.sha256` | Windows package checksum · 下载校验 |
+| `v2.video-windows-source-preview2.zip` | Source snapshot for developers · 开发者源码 |
 
 <details>
 <summary>Verify the download in PowerShell / 校验下载文件</summary>
 
 ~~~powershell
-Get-FileHash .\v2-windows-x64-preview2.zip -Algorithm SHA256
+Get-FileHash .\v2.video-windows-x64-preview2.zip -Algorithm SHA256
 ~~~
 
 Expected SHA-256 / 预期值
@@ -25,23 +25,23 @@ Unofficial Windows x64 community port of [agentnativeinc/v2](https://github.com/
 
 ## Getting started
 
-Download **v2-windows-x64-preview2.zip** from Assets. Check its SHA-256 against the accompanying .sha256 file. Install Git for Windows, FFmpeg with FFprobe and .NET Framework 4.8. Extract the entire ZIP, open **V2-Studio.exe** and choose a trusted project. Initialize only an empty folder. [Setup and usage](https://github.com/AlannnnG/v2-windows/blob/windows/windows/README.md)
+Download **v2.video-windows-x64-preview2.zip** from Assets. Check its SHA-256 against the accompanying .sha256 file. Install Git for Windows, FFmpeg with FFprobe and .NET Framework 4.8. Extract the entire ZIP, open **v2.video-Windows.exe** and choose a trusted project. Initialize only an empty folder. [Setup and usage](https://github.com/AlannnnG/v2-windows/blob/windows/windows/README.md)
 
 ## Why I made this port
 
-Hi, I’m AlannnnG. I’m a student and I’m new to GitHub. I wanted a way to try a different cut of a video without losing the one I liked. Then I came across [v2.video](https://v2.video). Being able to compare two edits and bring back an earlier version was exactly what I needed.
+Hi, I’m Alan. I’m a university student and I’m new to GitHub. After recording a video, I wanted some help from AI with the edit. That’s when I found [v2.video](https://v2.video). I could compare different cuts and go back to an earlier version. With a coding agent connected to my project, I could ask for changes just by chatting. That was exactly what I needed.
 
-At the time, I couldn’t find a native Windows build, so I tried porting v2 to my own PC. I’m sharing it in case it helps someone else.
+At the time, I couldn’t find a native Windows version, so I tried porting v2 to my own PC. I’m sharing it now in the hope that it helps others too.
 
 **This Windows port is free to download, use, modify and share under the MIT license.** Optional third-party services may charge their own fees.
 
 ## 关于我和这个移植版
 
-大家好，我是 AlannnnG，一名在读学生，刚开始使用 GitHub。起初我只有一个简单的想法，想试试同一段视频的不同剪法，又舍不得丢掉之前喜欢的版本。后来我发现了 [v2.video](https://v2.video)，它能对比两版视频，还能随时恢复以前的剪辑，正好解决了我的问题。
+大家好，我是 Alan。我是一名大学生，也是 GitHub 的新用户。我在录制了一段视频之后，想让 AI 帮我剪辑，于是发现了 [v2.video](https://v2.video)。它能对比多个剪辑版本，也能恢复到之前的版本，这正是我需要的功能。配合能访问项目的 AI 编程助手，我只需要和它对话，就能告诉它怎么改。
 
-当时我没找到原生 Windows 版，就试着把它移植到自己的电脑上。现在把它分享出来，希望也能帮到其他 Windows 用户。
+当时我没找到适用于 Windows 的原生版本，于是就尝试将 v2 移植到了自己的电脑上。现在我把它分享出来，希望能对其他人有所帮助。
 
-**这个 Windows 移植版同样免费。** 欢迎按照 MIT 许可证下载、使用、修改和分享。可选的第三方服务可能另行收费。
+**该 Windows 移植版采用 MIT 许可证，您可以免费下载、使用、修改和分享。** 可选的第三方服务可能另行收费。
 
 ## Special thanks
 
@@ -65,7 +65,7 @@ The local review server listens on loopback. The page requests Google Fonts. Lin
 
 这是基于 [agentnativeinc/v2](https://github.com/agentnativeinc/v2) 的非官方 Windows x64 社区预览版，新增 Windows 启动器和本地预览页中英文切换。支持保存、对比、批注和恢复视频项目。剪辑由外部软件或 AI 助手完成。
 
-下载并解压 **v2-windows-x64-preview2.zip**，核对 SHA-256，安装 Git、FFmpeg、FFprobe 和 .NET Framework 4.8。双击 **V2-Studio.exe**，右上角点击「中文」。仅在空文件夹初始化新项目。[使用指南](https://github.com/AlannnnG/v2-windows/blob/windows/windows/README.md#中文使用指南)
+下载并解压 **v2.video-windows-x64-preview2.zip**，核对 SHA-256，安装 Git、FFmpeg、FFprobe 和 .NET Framework 4.8。双击 **v2.video-Windows.exe**，右上角点击「中文」。仅在空文件夹初始化新项目。[使用指南](https://github.com/AlannnnG/v2-windows/blob/windows/windows/README.md#中文使用指南)
 
 预览服务仅监听本机地址。网页会请求 Google Fonts，关联云端的项目可能访问 v2.video。执行 v2 push 可能上传素材、项目文件、提示词和版本历史。分享前请检查项目内容和忽略规则，切勿把个人视频项目目录作为软件源码发布。
 

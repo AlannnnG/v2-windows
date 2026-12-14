@@ -1,4 +1,4 @@
-﻿param([string]$Bin = "$PSScriptRoot\..\out\v2-windows-x64-preview2\v2.exe")
+﻿param([string]$Bin = "$PSScriptRoot\..\out\v2.video-windows-x64-preview2\v2.exe")
 $ErrorActionPreference = 'Stop'
 $exe = (Resolve-Path -LiteralPath $Bin).Path
 $base = Join-Path ([IO.Path]::GetTempPath()) ("v2-check-" + [Guid]::NewGuid().ToString("N"))

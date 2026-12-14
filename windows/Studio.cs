@@ -64,10 +64,10 @@ sealed partial class Studio : Form {
         AutoScaleDimensions=new SizeF(96,96);
         AutoScaleMode=AutoScaleMode.Dpi;
 
-        Bind(this,"v2  /  Windows Community Edition","v2  /  Windows 社区版");
+        Bind(this,"v2.video  /  Windows Community Edition","v2.video  /  Windows 社区版");
         var heading=Add(new Label(),24,18,490,40,"");
         heading.Font=new Font(Font.FontFamily,18,FontStyle.Bold);
-        Bind(heading,"v2   Video versions","v2   视频版本管理");
+        Bind(heading,"v2.video   Video versions","v2.video   视频版本管理");
         var language=Add(new Button(),616,17,108,34,"");
         language.FlatStyle=FlatStyle.Flat;
         language.ForeColor=accent;
@@ -102,7 +102,7 @@ sealed partial class Studio : Form {
         output.ForeColor=Color.White;
         output.Font=new Font("Microsoft YaHei UI",9);
         Add(output,26,321,698,186,"");
-        Bind(Add(new Label(),26,521,530,24,""),"Unofficial Windows port of Agent Native Inc.’s v2  ·  MIT","基于 Agent Native Inc. 的 v2   ·   MIT   ·   非官方 Windows 移植版");
+        Bind(Add(new Label(),26,521,530,24,""),"Unofficial Windows port of Agent Native Inc.’s v2  ·  MIT","基于 Agent Native Inc. 的 v2.video   ·   MIT   ·   非官方 Windows 移植版");
         var details=Add(new CheckBox(),564,518,160,28,"");
         Bind(details,"Raw CLI output","原始命令行输出");
         details.CheckedChanged+=delegate{raw=details.Checked; RenderLog();};

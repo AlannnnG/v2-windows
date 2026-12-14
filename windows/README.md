@@ -1,4 +1,4 @@
-# v2 for Windows · Preview 2
+# v2.video for Windows · Preview 2
 
 Unofficial community port of [agentnativeinc/v2](https://github.com/agentnativeinc/v2) · MIT · [中文使用指南](#中文使用指南)
 
@@ -6,19 +6,19 @@ Unofficial community port of [agentnativeinc/v2](https://github.com/agentnativei
 
 ## Why I made this port
 
-Hi, I’m AlannnnG. I’m a student and I’m new to GitHub. I wanted a way to try a different cut of a video without losing the one I liked. Then I came across [v2.video](https://v2.video). Being able to compare two edits and bring back an earlier version was exactly what I needed.
+Hi, I’m Alan. I’m a university student and I’m new to GitHub. After recording a video, I wanted some help from AI with the edit. That’s when I found [v2.video](https://v2.video). I could compare different cuts and go back to an earlier version. With a coding agent connected to my project, I could ask for changes just by chatting. That was exactly what I needed.
 
-At the time, I couldn’t find a native Windows build, so I tried porting v2 to my own PC. I’m sharing it in case it helps someone else.
+At the time, I couldn’t find a native Windows version, so I tried porting v2 to my own PC. I’m sharing it now in the hope that it helps others too.
 
 **This Windows port is free to download, use, modify and share under the MIT license.** Optional third-party services may charge their own fees.
 
 ## 关于我和这个移植版
 
-大家好，我是 AlannnnG，一名在读学生，刚开始使用 GitHub。起初我只有一个简单的想法，想试试同一段视频的不同剪法，又舍不得丢掉之前喜欢的版本。后来我发现了 [v2.video](https://v2.video)，它能对比两版视频，还能随时恢复以前的剪辑，正好解决了我的问题。
+大家好，我是 Alan。我是一名大学生，也是 GitHub 的新用户。我在录制了一段视频之后，想让 AI 帮我剪辑，于是发现了 [v2.video](https://v2.video)。它能对比多个剪辑版本，也能恢复到之前的版本，这正是我需要的功能。配合能访问项目的 AI 编程助手，我只需要和它对话，就能告诉它怎么改。
 
-当时我没找到原生 Windows 版，就试着把它移植到自己的电脑上。现在把它分享出来，希望也能帮到其他 Windows 用户。
+当时我没找到适用于 Windows 的原生版本，于是就尝试将 v2 移植到了自己的电脑上。现在我把它分享出来，希望能对其他人有所帮助。
 
-**这个 Windows 移植版同样免费。** 欢迎按照 MIT 许可证下载、使用、修改和分享。可选的第三方服务可能另行收费。
+**该 Windows 移植版采用 MIT 许可证，您可以免费下载、使用、修改和分享。** 可选的第三方服务可能另行收费。
 
 ## Special thanks
 
@@ -37,7 +37,7 @@ Copyright © 2026 Agent Native Inc. · [Original MIT license](https://github.com
 ## Quick start
 
 1. Extract the whole Windows x64 package. Install Git for Windows, FFmpeg and FFprobe, then reopen the launcher. Alternatively, put ffmpeg.exe and ffprobe.exe in a tools folder beside v2.exe. The launcher needs .NET Framework 4.8. The package is unsigned.
-2. Open **V2-Studio.exe**. Click **Select project** and choose an empty folder dedicated to your video. Click **Initialize**, then **Import media**. For an existing trusted v2 project, select its root folder and skip initialization.
+2. Open **v2.video-Windows.exe**. Click **Select project** and choose an empty folder dedicated to your video. Click **Initialize**, then **Import media**. For an existing trusted v2 project, select its root folder and skip initialization.
 3. Enter a change description. Click **Save with video…** and choose the imported clip under assets/imported. To save another cut, export it to out/final.mp4, enter a new description and click **Save version**.
 4. Use **Compare in browser** to review cuts and leave comments. Keep the launcher open while reviewing. Enter a version such as v1 and choose **Restore** to bring it back as a new version.
 
@@ -62,7 +62,7 @@ v2 为视频项目保存每次修改。剪辑和渲染由你使用的剪辑软�
    winget install -e --id Git.Git
    winget install -e --id Gyan.FFmpeg
    ~~~
-3. 双击 **V2-Studio.exe**，点击右上角 **中文**，选择一个专用于本视频的空文件夹，点击「初始化」。已有 v2 项目直接选项目根目录。只打开可信项目，Git 操作可能运行项目钩子。
+3. 双击 **v2.video-Windows.exe**，点击右上角 **中文**，选择一个专用于本视频的空文件夹，点击「初始化」。已有 v2 项目直接选项目根目录。只打开可信项目，Git 操作可能运行项目钩子。
 4. 点击「导入素材」，选择视频。导入会复制文件到 assets/imported，并在 .v2/objects 保存独立副本。请预留磁盘空间，保留原始素材的备份。
 5. 输入「原始版本」后点「选视频保存」，在项目的 assets/imported 里选择刚导入的视频作为 v1 的预览。用剪辑软件或 Codex 导出新版到 out/final.mp4，再写下改动并点「保存版本」。推荐 H.264 视频和 AAC 音频的 MP4，其他格式能否播放取决于浏览器。
 6. 点击「在浏览器中对比」，选择两个版本、播放或留言。若未自动打开，可复制日志中的本地地址。关闭启动器会停止预览。恢复时输入 v1 等版本号并确认，当前文件会更新到该版本，恢复结果另存为新版本。遇到文件占用，请先关闭相关播放器或编辑器。

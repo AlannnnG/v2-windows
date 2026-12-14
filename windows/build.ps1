@@ -9,12 +9,12 @@ if (-not $SkipWeb) {
 }
 if (!(Test-Path cmd/v2/dist/index.html)) { throw 'Build the web page first.' }
 if ((go env GOOS) -ne 'windows' -or (go env GOARCH) -ne 'amd64') { throw 'Use Windows x64 Go.' }
-$dir = 'out/v2-windows-x64-preview2'
+$dir = 'out/v2.video-windows-x64-preview2'
 New-Item -ItemType Directory -Force $dir | Out-Null
 go build -trimpath -buildvcs=false -ldflags '-s -w -X main.version=windows-0.1.0-preview.2' -o "$dir/v2.exe" ./cmd/v2
 if ($LASTEXITCODE) { throw 'CLI build failed' }
 $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-& $compiler /nologo /optimize+ /target:winexe /platform:x64 /out:out\v2-windows-x64-preview2\V2-Studio.exe windows\Studio.cs windows\Language.cs
+& $compiler /nologo /optimize+ /target:winexe /platform:x64 /out:out\v2.video-windows-x64-preview2\v2.video-Windows.exe windows\Studio.cs windows\Language.cs
 if ($LASTEXITCODE) { throw 'Launcher build failed' }
 Copy-Item LICENSE,windows/README.md -Destination $dir
 $notice = "$dir/THIRD-PARTY.txt"
@@ -34,7 +34,7 @@ $licenses | ForEach-Object {
     Get-Content -LiteralPath $_ -Raw -Encoding UTF8
 } | Set-Content $notice -Encoding UTF8
 # Explicit file list keeps optional local FFmpeg binaries out of distributions.
-$files = 'v2.exe','V2-Studio.exe','LICENSE','README.md','THIRD-PARTY.txt' | ForEach-Object { Join-Path $dir $_ }
+$files = 'v2.exe','v2.video-Windows.exe','LICENSE','README.md','THIRD-PARTY.txt' | ForEach-Object { Join-Path $dir $_ }
 Compress-Archive -LiteralPath $files -DestinationPath "$dir.zip" -Force
-(Get-FileHash "$dir.zip").Hash.ToLowerInvariant() + '  v2-windows-x64-preview2.zip' | Set-Content "$dir.zip.sha256" -Encoding ASCII
+(Get-FileHash "$dir.zip").Hash.ToLowerInvariant() + '  v2.video-windows-x64-preview2.zip' | Set-Content "$dir.zip.sha256" -Encoding ASCII
 Write-Output "$dir.zip"

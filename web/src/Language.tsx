@@ -18,7 +18,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState(initialLanguage);
   useEffect(() => {
     document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
-    document.title = language === "zh" ? "v2 · 视频版本" : "v2 · Video versions";
+    document.title = language === "zh" ? "v2.video · 视频版本" : "v2.video · Video versions";
     try {
       localStorage.setItem(key, language);
     } catch {
