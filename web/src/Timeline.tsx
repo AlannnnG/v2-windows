@@ -1,19 +1,20 @@
+import { useLanguage } from "./Language";
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { mmss, mmssd, secs, type ChangeKind, type Span, type Version, type Whole } from "./lib";
+import { mmss, mmssd, type ChangeKind, type Span, type Version, type Whole } from "./lib";
 
 // What a version changed, laid out like an editor: a lane per kind (text, graphics, voice...),
 // a block per change showing what it is, all following the version's video above it.
 
 type Lane = ChangeKind | "other";
-const LANES: { id: Lane; label: string }[] = [
-  { id: "text", label: "Text" },
-  { id: "captions", label: "Captions" },
-  { id: "graphics", label: "Graphics" },
-  { id: "video", label: "Video" },
-  { id: "voice", label: "Voice" },
-  { id: "music", label: "Music" },
-  { id: "sfx", label: "SFX" },
-  { id: "other", label: "Changes" },
+const LANES: { id: Lane; label: string; zh: string }[] = [
+  { id: "text", label: "Text", zh: "文字" },
+  { id: "captions", label: "Captions", zh: "字幕" },
+  { id: "graphics", label: "Graphics", zh: "图形" },
+  { id: "video", label: "Video", zh: "视频" },
+  { id: "voice", label: "Voice", zh: "人声" },
+  { id: "music", label: "Music", zh: "音乐" },
+  { id: "sfx", label: "SFX", zh: "音效" },
+  { id: "other", label: "Changes", zh: "改动" },
 ];
 const laneOf = (c: Span): Lane => c.kind ?? "other";
 const sound = (l: Lane) => l === "voice" || l === "music" || l === "sfx";
@@ -144,6 +145,7 @@ function Inside({ c, lane, peaks }: { c: Span; lane: Lane; peaks: Float32Array |
 type Picked = Span | Whole;
 
 export function Timeline({ v, video }: { v: Version; video: RefObject<HTMLVideoElement | null> }) {
+  const { tr, secs, message } = useLanguage();
   const root = useRef<HTMLDivElement>(null);
   const ruler = useRef<HTMLDivElement>(null);
   const [t, setT] = useState(0);
@@ -242,7 +244,7 @@ export function Timeline({ v, video }: { v: Version; video: RefObject<HTMLVideoE
                 key={`c${i}`}
                 className="tl-cut"
                 style={{ left: pc(c.at) }}
-                title={`Cut ${secs(c.removed)}: ${c.text}`}
+                title={tr(`Cut ${secs(c.removed)}: ${c.text}`, `剪去 ${secs(c.removed)}：${c.text}`)}
               />
             ))}
             <b className="tl-knob" />
@@ -251,7 +253,7 @@ export function Timeline({ v, video }: { v: Version; video: RefObject<HTMLVideoE
         <div className="tl-lanes">
           {v.whole.length > 0 && (
             <div className="tl-lane">
-              <span className="tl-name">All</span>
+              <span className="tl-name">{tr("All", "全片")}</span>
               <div className="tl-track tl-alltrack">
                 {v.whole.map((c, i) => (
                   <button
@@ -260,10 +262,10 @@ export function Timeline({ v, video }: { v: Version; video: RefObject<HTMLVideoE
                     onClick={() => setPick(c)}
                     onMouseEnter={() => setPick(c)}
                     onFocus={() => setPick(c)}
-                    aria-label={`Whole video: ${c.text}${c.src ? `, from ${c.src}` : ""}`}
+                    aria-label={`${tr("Whole video: ", "全片：")}${message(c.text)}${c.src ? `${tr(", from ", "，来源 ")}${c.src}` : ""}`}
                   >
                     <KindIcon kind={c.kind ?? "all"} />
-                    <span>{c.text}</span>
+                    <span>{message(c.text)}</span>
                   </button>
                 ))}
               </div>
@@ -276,7 +278,7 @@ export function Timeline({ v, video }: { v: Version; video: RefObject<HTMLVideoE
                   <span className={`tl-dot k-${l.id}`}>
                     <KindIcon kind={l.id} />
                   </span>
-                  {l.label}
+                  {tr(l.label, l.zh)}
                   {ri ? ` ${ri + 1}` : ""}
                 </span>
                 <div className="tl-track">
@@ -291,7 +293,7 @@ export function Timeline({ v, video }: { v: Version; video: RefObject<HTMLVideoE
                       }}
                       onMouseEnter={() => setPick(c)}
                       onFocus={() => setPick(c)}
-                      aria-label={`${mmssd(c.from)} to ${mmssd(c.to)}: ${c.text}${c.src ? `, from ${c.src}` : ""}`}
+                      aria-label={`${mmssd(c.from)}${tr(" to ", " 至 ")}${mmssd(c.to)}: ${c.text}${c.src ? `${tr(", from ", "，来源 ")}${c.src}` : ""}`}
                     >
                       <Inside c={c} lane={l.id} peaks={peaks} />
                     </button>
@@ -304,7 +306,11 @@ export function Timeline({ v, video }: { v: Version; video: RefObject<HTMLVideoE
         </div>
       </div>
       <div className="tl-detail" aria-live="polite">
-        {shown.length === 0 && <span className="tl-empty">Play, scrub, or point at a change</span>}
+        {shown.length === 0 && (
+          <span className="tl-empty">
+            {tr("Play, scrub, or point at a change", "播放视频、拖动进度条或悬停查看改动")}
+          </span>
+        )}
         {shown.map((c, i) => {
           const lane = "from" in c ? laneOf(c) : undefined;
           return (
@@ -312,9 +318,11 @@ export function Timeline({ v, video }: { v: Version; video: RefObject<HTMLVideoE
               <span className={`tl-dot k-${lane ?? "all"}`}>
                 <KindIcon kind={lane ?? c.kind ?? "all"} />
               </span>
-              <span className="tl-text">{c.text}</span>
+              <span className="tl-text">{message(c.text)}</span>
               {c.src && <span className="tl-src mono">{c.src}</span>}
-              <span className="tl-when mono">{"from" in c ? `${mmssd(c.from)}–${mmssd(c.to)}` : "whole video"}</span>
+              <span className="tl-when mono">
+                {"from" in c ? `${mmssd(c.from)}–${mmssd(c.to)}` : tr("whole video", "全片")}
+              </span>
             </div>
           );
         })}

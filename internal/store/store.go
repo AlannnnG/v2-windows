@@ -9,6 +9,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 // Put stores the file at path and returns its sha256.
@@ -69,6 +70,10 @@ func Place(dest string, fill func(tmp string) error) error {
 
 // Path is where the object with this hash lives in the store.
 func Path(dir, sum string) string {
+	// Temporary unhashed: downloads must not become NTFS alternate streams.
+	if filepath.Separator == '\\' {
+		sum = strings.Replace(sum, "unhashed:", "unhashed-", 1)
+	}
 	return filepath.Join(dir, sum[:2], sum[2:])
 }
 

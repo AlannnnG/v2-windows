@@ -163,16 +163,19 @@ func checkPlace(dir string) error {
 	if err != nil {
 		return err
 	}
-	broad := []string{"/", "/Users", "/home", "/tmp", os.TempDir()}
+	abs, err := filepath.Abs(dir)
+	if err != nil {
+		return err
+	}
+	broad := []string{filepath.VolumeName(abs) + string(filepath.Separator), "/Users", "/home", "/tmp", os.TempDir()}
 	if home, err := os.UserHomeDir(); err == nil && home != "" {
 		broad = append(broad, home)
-		for _, d := range []string{"Desktop", "Documents", "Downloads", "Movies", "Music", "Pictures"} {
+		for _, d := range []string{"Desktop", "Documents", "Downloads", "Movies", "Videos", "Music", "Pictures"} {
 			broad = append(broad, filepath.Join(home, d))
 		}
 	}
 	for _, b := range broad {
 		if fi, err := os.Stat(b); err == nil && os.SameFile(here, fi) {
-			abs, _ := filepath.Abs(dir)
 			return fmt.Errorf("v2 won't track all of %s; make a folder for this video (mkdir my-video && cd my-video) and run v2 init there", abs)
 		}
 	}

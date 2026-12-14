@@ -1,8 +1,10 @@
+import { useLanguage } from "./Language";
 import { mmssd } from "./lib";
 
 export function PlayButton({ paused, onClick }: { paused: boolean; onClick: () => void }) {
+  const { tr } = useLanguage();
   return (
-    <button className="btn pbtn" onClick={onClick} aria-label={paused ? "Play" : "Pause"}>
+    <button className="btn pbtn" onClick={onClick} aria-label={paused ? tr("Play", "播放") : tr("Pause", "暂停")}>
       <svg viewBox="0 0 14 14" aria-hidden="true">
         {paused ? <path d="M3 1.5v11l9.5-5.5z" /> : <path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" />}
       </svg>
@@ -24,6 +26,7 @@ export function Scrub({
   marks: Mark[];
   onSeek: (t: number) => void;
 }) {
+  const { tr } = useLanguage();
   const pc = (x: number) => `${(Math.min(Math.max(x, 0), dur) / dur) * 100}%`;
   const at = (e: React.PointerEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -35,7 +38,7 @@ export function Scrub({
       // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a range input can't draw the change and comment marks on its track
       role="slider"
       tabIndex={0}
-      aria-label="Playhead"
+      aria-label={tr("Playhead", "播放进度")}
       aria-valuemin={0}
       aria-valuemax={dur}
       aria-valuenow={t}

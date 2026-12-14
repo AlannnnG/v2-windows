@@ -25,7 +25,7 @@ func runImport(dir string, files []string, as string) error {
 	}
 	for _, src := range files {
 		name := cmp.Or(as, filepath.Base(src))
-		if name != filepath.Base(name) || name == "." || name == ".." {
+		if !localPath(name) || name != filepath.Base(name) || name == "." || name == ".." {
 			return fmt.Errorf("--as %q must be a plain file name, no folders", as)
 		}
 		binary, err := walk.IsBinary(src)

@@ -1,3 +1,4 @@
+import { useLanguage, LanguageSwitch } from "./Language";
 import { Fragment } from "react";
 import { useEscapeTo } from "./hooks";
 
@@ -12,17 +13,18 @@ export function Top({
   children?: React.ReactNode;
 }) {
   useEscapeTo(back?.href);
+  const { tr } = useLanguage();
   return (
     <header className="top">
       {back && (
-        <a className="btn back" href={back.href} aria-label={`Back to ${back.label}`}>
+        <a className="btn back" href={back.href} aria-label={tr(`Back to ${back.label}`, `返回${back.label}`)}>
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d="M10 3L5 8l5 5" />
           </svg>
           <span>{back.label}</span>
         </a>
       )}
-      <nav className="crumbs" aria-label="Breadcrumb">
+      <nav className="crumbs" aria-label={tr("Breadcrumb", "导航路径")}>
         {/* oxlint-disable-next-line jsx-a11y/anchor-is-valid -- "#" is the home route of this hash router */}
         <a href="#" className="brand">
           <Logo />
@@ -40,7 +42,10 @@ export function Top({
           </Fragment>
         ))}
       </nav>
-      <div className="row">{children}</div>
+      <div className="row">
+        {children}
+        <LanguageSwitch />
+      </div>
     </header>
   );
 }

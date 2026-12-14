@@ -14,7 +14,6 @@ import (
 	"net/http"
 	"net/url"
 	"os"
-	"os/exec"
 	"os/signal"
 	"path/filepath"
 	"slices"
@@ -287,5 +286,5 @@ func (m *memo[V]) get(key string) (V, error) {
 }
 
 func openBrowser(url string) {
-	_ = exec.Command(platform.Opener, url).Start() // best effort; the URL is printed either way
+	platform.OpenBrowser(url)
 }

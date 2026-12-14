@@ -26,6 +26,9 @@ func TestMain(m *testing.M) {
 		panic(err)
 	}
 	bin = filepath.Join(dir, "v2")
+	if runtime.GOOS == "windows" {
+		bin += ".exe"
+	}
 	goBuild(bin, "-X main.macOSCodexCLI=")
 	home := isolateHome()
 	code := m.Run()
@@ -52,11 +55,19 @@ func isolateHome() string {
 	if err = errors.Join(err, os.Setenv("HOME", home)); err != nil {
 		panic(err)
 	}
+	if runtime.GOOS == "windows" {
+		if err := errors.Join(os.Setenv("USERPROFILE", home), os.Setenv("APPDATA", home), os.Unsetenv("CODEX_HOME"), os.Unsetenv("CLAUDE_CONFIG_DIR")); err != nil {
+			panic(err)
+		}
+	}
 	return home
 }
 
 // goBuild builds the v2 binary at path with -ldflags flags.
 func goBuild(path, flags string) {
+	if runtime.GOOS == "windows" {
+		flags += " -X github.com/agentnativeinc/v2/internal/platform.testingBrowser=yes"
+	}
 	args := []string{"build", "-ldflags", flags, "-o", path}
 	if os.Getenv("GOCOVERDIR") != "" { // scripts/coverage.sh: the binary records which code each test ran
 		args = append(args, "-cover", "-coverpkg=github.com/agentnativeinc/v2/...")

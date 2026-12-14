@@ -14,7 +14,6 @@ import (
 
 	"github.com/agentnativeinc/v2/internal/gitx"
 	"github.com/agentnativeinc/v2/internal/store"
-	"golang.org/x/sys/unix"
 )
 
 // File is one file in the project.
@@ -147,14 +146,6 @@ func Remember(root string, shas map[string]string) error {
 	return writeCache(cachePath, cache)
 }
 
-func statKey(p string) (key, error) {
-	var st unix.Stat_t
-	if err := unix.Lstat(p, &st); err != nil {
-		return key{}, &os.PathError{Op: "lstat", Path: p, Err: err}
-	}
-	return key{st.Size, st.Mtim.Nano(), st.Ctim.Nano(), st.Ino}, nil
-}
-
 // diskClock is the mtime the project's disk gives a file made now, so it has the disk's precision and,
 // on a network disk, the server's clock. Read it before the files' own times.
 func diskClock(root string) (int64, error) {
@@ -181,7 +172,7 @@ func scanFile(p string, cached entry, now int64, hash func(string) (string, erro
 		return entry{}, err
 	}
 	racy := k.Mtime >= now
-	if cached.key == k && (!cached.Binary || cached.Sha256 != "") {
+	if cacheable(k) && cached.key == k && (!cached.Binary || cached.Sha256 != "") {
 		// A key dated after the disk's clock can't come from a write made before now (unless a tool
 		// copied the file's date: cp -p, rsync -t, unzip), so it still holds.
 		if !cached.Racy || cached.Mtime > now {

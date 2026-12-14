@@ -13,6 +13,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -26,6 +27,11 @@ func runBin(t *testing.T, binary, dir string, env []string, args ...string) (str
 	cmd := exec.Command(binary, args...)
 	cmd.Dir = dir
 	cmd.Env = append(os.Environ(), env...)
+	for _, v := range env {
+		if home, ok := strings.CutPrefix(v, "HOME="); ok && runtime.GOOS == "windows" {
+			cmd.Env = append(cmd.Env, "USERPROFILE="+home, "APPDATA="+home)
+		}
+	}
 	out, _ := cmd.CombinedOutput()
 	return string(out), cmd.ProcessState.ExitCode()
 }

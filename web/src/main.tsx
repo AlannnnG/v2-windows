@@ -1,14 +1,17 @@
+import { useLanguage, LanguageProvider, Failure } from "./Language";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 // oxlint-disable-next-line import/no-unassigned-import -- a stylesheet is imported for its side effect
 import "./styles.css";
 import { History, loadComments, loadVersions, type Comment } from "./lib";
+import { Top } from "./Chrome";
 import { Feed } from "./Feed";
 import { CommentMode } from "./CommentMode";
 import { Compare } from "./Compare";
 
 // One page. No hash: every version. #v3: comment mode on v3. #v3/vs/v1: v3 side by side with v1.
 function App() {
+  const { tr } = useLanguage();
   const [data, setData] = useState<{ project: string; h: History }>();
   const [comments, setComments] = useState<Comment[]>([]);
   const [error, setError] = useState("");
@@ -28,21 +31,35 @@ function App() {
 
   if (error)
     return (
-      <main className="wrap">
-        <h1>Couldn&apos;t load the versions</h1>
-        <p className="muted">{error}</p>
-      </main>
+      <>
+        <Top crumbs={[]} />
+        <main className="wrap">
+          <h1>{tr("Couldn’t load versions", "无法加载版本列表")}</h1>
+          <Failure detail={error} />
+        </main>
+      </>
     );
-  if (!data) return null;
+  if (!data)
+    return (
+      <>
+        <Top crumbs={[]} />
+        <main className="wrap">{tr("Loading versions…", "正在加载版本…")}</main>
+      </>
+    );
   const { project, h } = data;
   if (h.versions.length === 0)
     return (
-      <main className="wrap">
-        <h1>No versions yet</h1>
-        <p className="muted">
-          Save one with <code>v2 save</code>, then refresh this page.
-        </p>
-      </main>
+      <>
+        <Top crumbs={[]} />
+        <main className="wrap">
+          <h1>{tr("No versions yet", "还没有保存版本")}</h1>
+          <p className="muted">
+            {tr("Save a version in the launcher or run ", "请在启动器中保存版本，或运行 ")}
+            <code>v2 save</code>
+            {tr(", then refresh this page.", "，然后刷新此页。")}
+          </p>
+        </main>
+      </>
     );
 
   const [ver = "", , base = ""] = hash.replace(/^#\/?/u, "").split("/");
@@ -55,4 +72,9 @@ function App() {
 }
 
 const root = document.querySelector("#root");
-if (root) createRoot(root).render(<App />);
+if (root)
+  createRoot(root).render(
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>,
+  );

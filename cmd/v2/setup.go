@@ -16,7 +16,6 @@ import (
 	"runtime"
 	"slices"
 	"strings"
-	"syscall"
 	"time"
 
 	"github.com/BurntSushi/toml"
@@ -423,6 +422,12 @@ func findAgentCLI(name, home, extraPath string) string {
 		extraPath,
 	}
 	for _, candidate := range candidates {
+		if runtime.GOOS == "windows" && candidate != "" {
+			if p, err := exec.LookPath(candidate); err == nil {
+				return p
+			}
+			continue
+		}
 		if isExecutableFile(candidate) {
 			return candidate
 		}
@@ -493,18 +498,7 @@ func (r *cliRunner) run(bin string, envOverrides map[string]string, args ...stri
 
 	cmd := exec.CommandContext(ctx, bin, args...)
 	cmd.Env = buildCLIEnv(envOverrides)
-	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
-	cmd.Cancel = func() error {
-		if cmd.Process == nil {
-			return nil
-		}
-		err := syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
-		if errors.Is(err, syscall.ESRCH) {
-			return os.ErrProcessDone
-		}
-
-		return err
-	}
+	configureProcess(cmd)
 	cmd.WaitDelay = cliWaitDelay
 	_, err := cmd.CombinedOutput()
 	if errors.Is(ctx.Err(), context.DeadlineExceeded) {

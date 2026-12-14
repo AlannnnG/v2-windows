@@ -67,9 +67,6 @@ type RawVersion = {
   changes: RawChange[] | null;
 };
 
-const when = (iso: string) =>
-  new Date(iso).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
-
 // A call to the `v2 diff` server; a failed one throws the server's message.
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const r = await fetch(path, init);
@@ -95,7 +92,7 @@ export async function loadVersions(): Promise<{ project: string; versions: Versi
         id: x.version,
         prompt: x.message,
         prompts: x.prompts || [],
-        saved: when(x.saved_at),
+        saved: x.saved_at,
         video: x.video,
         dur: x.duration,
         ar: x.aspect || 16 / 9,
@@ -113,7 +110,6 @@ export const mmss = (s: number) =>
   `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, "0")}`;
 export const mmssd = (s: number) =>
   `${Math.floor(Math.max(0, s) / 60)}:${(Math.max(0, s) % 60).toFixed(1).padStart(4, "0")}`;
-export const secs = (n: number) => `${n.toFixed(1).replace(/\.0$/u, "")} s`;
 export const restoredFrom = (v: Version) => /^restore (v\d+)$/u.exec(v.prompt)?.[1];
 
 export class History {

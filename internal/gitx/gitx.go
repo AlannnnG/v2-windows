@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"path"
+	"runtime"
 	"slices"
 	"strings"
 	"sync"
@@ -38,6 +39,11 @@ func RunInput(dir, input string, args ...string) (string, error) {
 	}
 	// Housekeeping after fetch or commit runs in the foreground, so no git outlives v2 and writes into a folder
 	// v2 renames or deletes next (a clone's .part).
+	subcommand := args[0]
+	// Git for Windows commonly defaults to rewriting LF on checkout. Keep project bytes stable.
+	if runtime.GOOS == "windows" {
+		args = append([]string{"-c", "core.autocrlf=false"}, args...)
+	}
 	cmd := exec.Command("git", append([]string{"-c", "gc.autoDetach=false", "-c", "maintenance.autoDetach=false"}, args...)...)
 	cmd.Dir = dir
 	cmd.Env = append(os.Environ(), OwnVar+"=1")
@@ -56,7 +62,7 @@ func RunInput(dir, input string, args ...string) (string, error) {
 		if msg == "" {
 			msg = err.Error() // git never ran, e.g. "argument list too long"
 		}
-		return "", fmt.Errorf("git %s: %s", args[0], msg)
+		return "", fmt.Errorf("git %s: %s", subcommand, msg)
 	}
 	return stdout.String(), nil
 }

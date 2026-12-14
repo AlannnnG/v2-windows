@@ -1,3 +1,4 @@
+import { useLanguage, Failure } from "./Language";
 import { useRef, useState } from "react";
 import { api, mmssd, type Comment, type Version } from "./lib";
 import { usePlayer } from "./hooks";
@@ -18,6 +19,7 @@ export function CommentMode({
   comments: Comment[];
   refresh: () => Promise<void>;
 }) {
+  const { tr, message } = useLanguage();
   const ver = V.id;
   const video = useRef<HTMLVideoElement>(null);
   const [dur, setDur] = useState(V.dur);
@@ -90,8 +92,10 @@ export function CommentMode({
 
   return (
     <>
-      <Top crumbs={[project, ver]} back={{ href: "#", label: "All versions" }}>
-        <span className="muted small">{'Then tell your agent "fix my comments"'}</span>
+      <Top crumbs={[project, ver]} back={{ href: "#", label: tr("All versions", "全部版本") }}>
+        <span className="muted small">
+          {tr('Then tell your agent "fix my comments"', "接着告诉 AI「请按我的评论修改」")}
+        </span>
       </Top>
       <div className="cm">
         <div className="stage">
@@ -105,7 +109,13 @@ export function CommentMode({
               onLoadedMetadata={(e) => setDur(e.currentTarget.duration)}
               onClick={() => !drawing && toggle()}
             />
-            {overlay && <img className="drawn" src={overlay.src} alt={`Drawing for ${overlay.id}`} />}
+            {overlay && (
+              <img
+                className="drawn"
+                src={overlay.src}
+                alt={tr(`Drawing for ${overlay.id}`, `${overlay.id} 的画面标注`)}
+              />
+            )}
             <Ink on={drawing} strokes={strokes} onStroke={(st) => setStrokes((s) => [...s, st])} />
           </div>
 
@@ -114,8 +124,8 @@ export function CommentMode({
               type="button"
               className={`tool${drawing ? " on" : ""}`}
               onClick={() => (drawing ? setDrawing(false) : startDrawing())}
-              title="Draw on the frame"
-              aria-label="Draw on the frame"
+              title={tr("Draw on the frame", "在画面上标注")}
+              aria-label={tr("Draw on the frame", "在画面上标注")}
               aria-pressed={drawing}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -125,24 +135,28 @@ export function CommentMode({
             <input
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder={`Comment at ${mmssd(t)}`}
-              aria-label="Comment at the current time"
+              placeholder={tr(`Comment at ${mmssd(t)}`, `在 ${mmssd(t)} 添加评论`)}
+              aria-label={tr("Comment at the current time", "在当前时间添加评论")}
             />
             {strokes.length > 0 && (
               <button type="button" className="tag" onClick={() => setStrokes([])}>
-                drawing ×
+                {tr("Remove drawing ×", "移除标注 ×")}
               </button>
             )}
-            <button className="send" disabled={!text.trim()} aria-label="Add comment">
+            <button className="send" disabled={!text.trim()} aria-label={tr("Add comment", "添加评论")}>
               →
             </button>
           </form>
-          {error && <p className="err">{error}</p>}
+          {error && <Failure detail={error} />}
 
           <div className="scrub">
             <PlayButton paused={paused} onClick={toggle} />
-            <button className="btn skip mono" onClick={() => seek(t - 5)} aria-label="Back 5 seconds">
-              −5s
+            <button
+              className="btn skip mono"
+              onClick={() => seek(t - 5)}
+              aria-label={tr("Back 5 seconds", "后退 5 秒")}
+            >
+              {tr("−5s", "−5秒")}
             </button>
             <span className="mono time">
               {mmssd(t)} <span className="muted">/ {mmssd(dur || 0)}</span>
@@ -152,21 +166,28 @@ export function CommentMode({
         </div>
 
         <aside className="side">
-          <Box title={`Prompt${V.prompts.length > 1 ? "s" : ""} that made ${ver}`}>
+          <Box title={tr(`Prompt${V.prompts.length > 1 ? "s" : ""} that made ${ver}`, `生成 ${ver} 的提示词`)}>
             <div className="box-body">
               {(V.prompts.length > 0 ? V.prompts : [V.prompt]).map((p, i) => (
                 <p key={i} className="first-prompt">
-                  {p}
+                  {V.prompts.length > 0 ? p : message(p)}
                 </p>
               ))}
             </div>
           </Box>
           <Box
-            title={<>Comments{open.length > 0 ? <span className="count">{open.length}</span> : null}</>}
+            title={
+              <>
+                {tr("Comments", "评论")}
+                {open.length > 0 ? <span className="count">{open.length}</span> : null}
+              </>
+            }
             action={
               mine.length > open.length && (
                 <button className="btn text" onClick={() => setShowDone(!showDone)}>
-                  {showDone ? "Hide done" : `Show ${mine.length - open.length} done`}
+                  {showDone
+                    ? tr("Hide done", "隐藏已处理")
+                    : tr(`Show ${mine.length - open.length} done`, `显示已处理的 ${mine.length - open.length} 条`)}
                 </button>
               )
             }
@@ -179,29 +200,43 @@ export function CommentMode({
                       type="button"
                       className="c-pick"
                       onClick={() => pick(c)}
-                      aria-label={`Go to ${c.id} at ${mmssd(c.at)}`}
+                      aria-label={tr(`Go to ${c.id} at ${mmssd(c.at)}`, `跳到 ${mmssd(c.at)} 的评论 ${c.id}`)}
                     />
                     <div className="c-who">
                       <b>{c.id}</b>
                       <span className="stamp">{mmssd(c.at)}</span>
                     </div>
                     <p className="c-text">{c.text}</p>
-                    {c.drawing && <img className="thumb" src={`/comments/${c.drawing}`} alt="Drawing on the frame" />}
+                    {c.drawing && (
+                      <img
+                        className="thumb"
+                        src={`/comments/${c.drawing}`}
+                        alt={tr("Drawing on the frame", "画面标注")}
+                      />
+                    )}
                     <div className="acts">
                       {c.done_in ? (
                         <>
-                          <span className="muted">{c.done_in === "you" ? "Done by you" : `Done in ${c.done_in}`}</span>
+                          <span className="muted">
+                            {c.done_in === "you"
+                              ? tr("Done by you", "你已处理")
+                              : tr(`Done in ${c.done_in}`, `已在 ${c.done_in} 处理`)}
+                          </span>
                           <button className="btn text" onClick={() => act(c.id, "reopen")}>
-                            Reopen
+                            {tr("Reopen", "重新打开")}
                           </button>
                         </>
                       ) : (
                         <button className="btn text" onClick={() => act(c.id, "done")}>
-                          Done
+                          {tr("Done", "标为已处理")}
                         </button>
                       )}
-                      <button className="btn text" onClick={() => act(c.id, "delete")} aria-label={`Delete ${c.id}`}>
-                        Delete
+                      <button
+                        className="btn text"
+                        onClick={() => act(c.id, "delete")}
+                        aria-label={tr(`Delete ${c.id}`, `删除评论 ${c.id}`)}
+                      >
+                        {tr("Delete", "删除")}
                       </button>
                     </div>
                   </li>
@@ -210,12 +245,19 @@ export function CommentMode({
             ) : (
               <div className="box-body">
                 <p className="c-empty muted">
-                  Pause where you want something different and write what you want. Draw on the frame to show where.
+                  {tr(
+                    "Pause where you want something different and write what you want. Draw on the frame to show where.",
+                    "在需要修改的位置暂停，写下修改意见。也可以直接在画面上标注。",
+                  )}
                 </p>
               </div>
             )}
           </Box>
-          {mine.some((c) => c.done_in) && <p className="muted">Done comments are cleared on the next save.</p>}
+          {mine.some((c) => c.done_in) && (
+            <p className="muted">
+              {tr("Done comments are cleared on the next save.", "下次保存时会清除已处理的评论。")}
+            </p>
+          )}
         </aside>
       </div>
     </>

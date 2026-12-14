@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"slices"
 	"strings"
 
@@ -117,9 +118,28 @@ func writeJSON(path string, v any) error {
 // validSum is the only shape a hash from the site may have, because it becomes a path in .v2/objects.
 var validSum = regexp.MustCompile(`^([0-9a-f]{64}|unhashed:[A-Za-z0-9_-]+)$`)
 
+// localPath checks that a slash-delimited project name can be represented on this OS.
+func localPath(p string) bool {
+	if runtime.GOOS != "windows" {
+		return true
+	}
+	if _, err := filepath.Localize(p); err != nil {
+		return false
+	}
+	for part := range strings.SplitSeq(p, "/") {
+		if strings.HasSuffix(part, ".") || strings.HasSuffix(part, " ") || strings.ContainsAny(part, "<>\"|?*") {
+			return false
+		}
+	}
+	return true
+}
+
 // insideProject refuses paths that aren't inside the project: older uploads recorded absolute ones, and a
 // stranger's project could name .git/hooks.
 func insideProject(p string) bool {
+	if !localPath(p) {
+		return false
+	}
 	parts := strings.Split(p, "/")
 	return !strings.EqualFold(parts[0], ".v2") && !slices.ContainsFunc(parts, func(part string) bool {
 		return part == "" || part == "." || part == ".." || strings.EqualFold(part, ".git") || strings.Contains(part, `\`)

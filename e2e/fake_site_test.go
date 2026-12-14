@@ -26,7 +26,7 @@ func siteEnv(t *testing.T, url string) ([]string, string) {
 	for _, name := range []string{"open", "xdg-open"} {
 		must(t, os.WriteFile(filepath.Join(noBrowser, name), []byte("#!/bin/sh\necho \"$1\" >> "+opened+"\n"), 0o755))
 	}
-	return append([]string{"PATH=" + noBrowser + ":" + os.Getenv("PATH"), "HOME=" + t.TempDir(), "V2_SERVER=" + url, "V2_SITE=https://site.test"}, gitIdentity...), opened
+	return append([]string{"PATH=" + noBrowser + string(os.PathListSeparator) + os.Getenv("PATH"), "V2_TEST_BROWSER=" + opened, "HOME=" + t.TempDir(), "V2_SERVER=" + url, "V2_SITE=https://site.test"}, gitIdentity...), opened
 }
 
 // fakeSite stands in for v2.video's HTTP API, and for the signed part uploads and downloads of its

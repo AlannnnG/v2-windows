@@ -1224,3 +1224,28 @@ button.lane {
     transition: none !important;
   }
 }
+
+.top .language {
+  flex: none;
+  min-width: 64px;
+  color: var(--accent);
+}
+html:lang(zh-CN) body {
+  font-family: Geist, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+}
+@media (max-width: 480px) {
+  .top {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .top > .row {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+  .top .btn:not(.back) {
+    padding-inline: 8px;
+  }
+  .crumbs {
+    gap: 4px;
+  }
+}

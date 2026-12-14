@@ -1,11 +1,13 @@
+import { useLanguage } from "./Language";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { History, mmss, mmssd, secs, type Version } from "./lib";
+import { History, mmss, mmssd, type Version } from "./lib";
 import { usePlayer } from "./hooks";
 import { PlayButton, Scrub, type Mark } from "./Player";
 import { Box, Top } from "./Chrome";
 
 // ver beside an earlier version, played in step: the earlier one follows across every cut in between.
 export function Compare({ project, h, A, B }: { project: string; h: History; A: Version; B: Version }) {
+  const { tr, secs, when: date, message } = useLanguage();
   const ver = A.id;
   const base = B.id;
   const a = useRef<HTMLVideoElement>(null);
@@ -56,43 +58,52 @@ export function Compare({ project, h, A, B }: { project: string; h: History; A: 
 
   return (
     <>
-      <Top crumbs={[project, `${ver} vs ${base}`]} back={{ href: "#", label: "All versions" }}>
+      <Top
+        crumbs={[project, tr(`${ver} vs ${base}`, `${ver} 对比 ${base}`)]}
+        back={{ href: "#", label: tr("All versions", "全部版本") }}
+      >
         <a className="btn" href={`#${ver}`}>
-          Stop comparing
+          {tr("Stop comparing", "结束对比")}
         </a>
       </Top>
       <main className="wrap">
-        <h2 className="title">{A.prompt}</h2>
+        <h2 className="title">{message(A.prompt)}</h2>
         <p className="muted small">
-          {ver} · saved {A.saved}
+          {ver} · {tr("Saved ", "保存于 ")}
+          {date(A.saved)}
           {D ? ` · ${mmss(D)}` : ""} ·{" "}
           <b>
-            {items.filter((x) => !x.gone).length} changes since {base}
+            {tr("", `相较 ${base} 有 `)}
+            {items.filter((x) => !x.gone).length}
+            {tr(` changes since ${base}`, " 处改动")}
           </b>
           {cutTotal > 0 && (
             <>
               {" "}
-              · <b>{secs(cutTotal)} shorter</b>
+              · <b>{tr(`${secs(cutTotal)} shorter`, `缩短 ${secs(cutTotal)}`)}</b>
             </>
           )}
         </p>
         <div className="pair" style={{ gridTemplateColumns: `${B.ar}fr ${A.ar}fr` }}>
           <figure>
             <figcaption>
-              <b className="mono">{base}</b> {B.saved}
+              <b className="mono">{base}</b> {date(B.saved)}
             </figcaption>
             <div className="screen" style={{ aspectRatio: B.ar }}>
               <video ref={b} src={`/video/${base}`} playsInline preload="auto" muted />
               {skipped && (
                 <span className="skipped tag">
-                  Skipped {secs(skipped.removed ?? 0)} that {skipped.by} cut
+                  {tr(
+                    `Skipped ${secs(skipped.removed ?? 0)} that ${skipped.by} cut`,
+                    `已跳过 ${skipped.by} 剪去的 ${secs(skipped.removed ?? 0)}`,
+                  )}
                 </span>
               )}
             </div>
           </figure>
           <figure>
             <figcaption>
-              <b className="mono">{ver}</b> {A.saved}
+              <b className="mono">{ver}</b> {date(A.saved)}
             </figcaption>
             <div className="screen" style={{ aspectRatio: A.ar }}>
               {/* oxlint-disable-next-line jsx-a11y/media-has-caption -- user renders have no caption track */}
@@ -122,14 +133,14 @@ export function Compare({ project, h, A, B }: { project: string; h: History; A: 
             />
           )}
         </div>
-        <Box title={`Changes from ${base} to ${ver}`}>
+        <Box title={tr(`Changes from ${base} to ${ver}`, `从 ${base} 到 ${ver} 的改动`)}>
           <ol className="lanes">
             {items.map((x) => {
               const on = !x.whole && !x.gone && !x.cut && t >= x.from && t < x.to;
               const when = x.gone
                 ? ""
                 : x.whole
-                  ? "whole video"
+                  ? tr("whole video", "全片")
                   : x.cut
                     ? mmssd(x.from)
                     : `${mmssd(x.from)}–${mmssd(x.to)}`;
@@ -137,9 +148,9 @@ export function Compare({ project, h, A, B }: { project: string; h: History; A: 
                 <>
                   <span className={x.gone || x.whole ? "muted" : "stamp"}>{when}</span>
                   <span>
-                    {x.text}
+                    {message(x.text)}
                     {x.cut && ` · ${secs(x.removed ?? 0)}`}
-                    {x.gone && <span className="muted"> (cut later)</span>}
+                    {x.gone && <span className="muted">{tr(" (cut later)", "（后续已剪去）")}</span>}
                   </span>
                   <span className="mono muted">{x.by}</span>
                 </>

@@ -1,3 +1,4 @@
+import { useLanguage } from "./Language";
 import { useRef } from "react";
 import { History, mmss, restoredFrom, type Comment, type Version } from "./lib";
 import { Top } from "./Chrome";
@@ -5,13 +6,16 @@ import { Timeline } from "./Timeline";
 
 // Every version, newest first, with what changed between each one and the one before it.
 export function Feed({ project, h, comments }: { project: string; h: History; comments: Comment[] }) {
+  const { tr } = useLanguage();
   const latest = h.versions.at(-1);
   if (!latest) return null;
   return (
     <>
       <Top crumbs={[project]}>
         <span className="muted small">
-          {h.versions.length} versions · latest {latest.id}
+          {h.versions.length}
+          {tr(h.versions.length === 1 ? " version · latest " : " versions · latest ", " 个版本 · 最新 ")}
+          {latest.id}
           {latest.dur ? ` · ${mmss(latest.dur)}` : ""}
         </span>
       </Top>
@@ -32,6 +36,7 @@ export function Feed({ project, h, comments }: { project: string; h: History; co
 
 // One version: its video, what it was, and what it changed, following the video.
 function Entry({ v, h, latest, open }: { v: Version; h: History; latest: boolean; open: number }) {
+  const { tr, when, message } = useLanguage();
   const video = useRef<HTMLVideoElement>(null);
   const from = restoredFrom(v);
   const earlier = h.versions
@@ -40,8 +45,8 @@ function Entry({ v, h, latest, open }: { v: Version; h: History; latest: boolean
     .filter((x) => x.video);
   const lines = [
     ...v.changes.map((c) => c.text),
-    ...v.cuts.map((c) => `cut: ${c.text}`),
-    ...v.whole.map((w) => w.text),
+    ...v.cuts.map((c) => tr(`cut: ${c.text}`, `剪去：${c.text}`)),
+    ...v.whole.map((w) => message(w.text)),
   ];
   return (
     <section className="entry">
@@ -51,31 +56,35 @@ function Entry({ v, h, latest, open }: { v: Version; h: History; latest: boolean
             // oxlint-disable-next-line jsx-a11y/media-has-caption -- user renders have no caption track
             <video ref={video} src={`/video/${v.id}`} poster={`/poster/${v.id}`} controls playsInline preload="none" />
           ) : (
-            <span className="novid">No render saved</span>
+            <span className="novid">{tr("No render saved", "未保存成片")}</span>
           )}
         </div>
         <div>
           <div className="vtag">
             {v.id}
-            {latest && <em>Latest</em>}
+            {latest && <em>{tr("Latest", "最新")}</em>}
             {v.dur ? <span className="muted">{mmss(v.dur)}</span> : null}
           </div>
-          <h2 className="title">{from ? `Restored ${from}` : v.prompt}</h2>
-          <div className="muted small saved">saved {v.saved}</div>
+          <h2 className="title">{from ? tr(`Restored ${from}`, `恢复到 ${from}`) : v.prompt}</h2>
+          <div className="muted small saved">
+            {tr("Saved ", "保存于 ")}
+            {when(v.saved)}
+          </div>
           <div className="row">
             {v.video && (
               <a className={`btn${open || latest ? " primary" : ""}`} href={`#${v.id}`}>
-                Comment mode{open ? ` · ${open} open` : ""}
+                {tr("Comment mode", "评论模式")}
+                {open ? tr(` · ${open} open`, ` · ${open} 条待处理`) : ""}
               </a>
             )}
             {v.video && earlier.length > 0 && (
               <details className="menu">
-                <summary className="btn">Compare with…</summary>
+                <summary className="btn">{tr("Compare with…", "对比版本…")}</summary>
                 <div className="pop">
                   {earlier.map((x) => (
                     <a key={x.id} href={`#${v.id}/vs/${x.id}`}>
                       <b className="mono">{x.id}</b>
-                      <span>{x.prompt}</span>
+                      <span>{message(x.prompt)}</span>
                     </a>
                   ))}
                 </div>

@@ -573,3 +573,15 @@ Two outside reviewers, given only the code and docs, both said the core is right
 - **"The folder you were started in", in those words.** A smaller model read "a new video gets its own folder" as leave to build the project in `~/Movies` or a temporary folder in 3 of 12 runs. Naming `pwd` and forbidding both took it to 12 of 12.
 - **`v2 guide` prints what `v2 init` writes to `AGENTS.md`.** The skill never carries a copy of the rules that could fall behind the installed version.
 - **Codex's default sandbox blocks `.git` writes.** Even before `.git` exists, that sandbox makes `.git` read-only, so `v2 init` and `v2 save` fail in 0 of 4 runs and the agent often says nothing about it. A plugin cannot change that setting. The user's own Codex settings can, with `.git` as a writable root and network access on, which passed 22 of 22 runs. An allow rule for the `v2` command worked in 1 of 3 runs.
+
+## Windows community port
+
+The port starts from agentnativeinc/v2 at 84d51af. A small Windows Forms launcher invokes the same CLI as agents, so manual and automated saves share the same history and restore checks. The project data format is unchanged. The launcher starts the existing loopback review page. It never runs user-entered text through a shell.
+
+Windows uses independent copies because hard links would let an in-place edit mutate an old version. The cache pairs a file ID with the change time reported by FileBasicInfo. A missing change time or ID forces a fresh scan. Per-command Git options avoid automatic CRLF conversion without changing the user's global settings. Windows path checks reject unrepresentable names before checkout and temporary unverified downloads use a filename without an NTFS stream separator.
+
+The Windows download is independent of upstream's signed release channel. An explicit build and manual replacement avoid accidentally installing an upstream binary for another operating system. Git, FFmpeg and FFprobe are separate dependencies. A local tools directory allows a portable FFmpeg installation without modifying the system PATH.
+
+### English and Simplified Chinese
+
+The launcher defaults to English and stores only the language code in the Windows local application data folder. A new preview uses a random loopback port, so browser storage alone cannot carry the choice between launches. The launcher opens the validated loopback URL with a language parameter. The review page keeps the selected language in React context so switching does not remount the video, reset playback or lose an unsent comment. Raw diagnostics stay available for support. No language preference is saved in a video project.

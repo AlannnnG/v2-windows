@@ -65,7 +65,7 @@ func newer(latest, current string) bool {
 // never fails the command: any error just means no notice today.
 func notifyUpdate() {
 	dir, err := os.UserConfigDir()
-	if err != nil || version == "dev" {
+	if platform.ReleaseFile == "" || err != nil || version == "dev" {
 		return
 	}
 	path := filepath.Join(dir, "v2", "update.json")
@@ -88,6 +88,9 @@ func notifyUpdate() {
 }
 
 func runUpdate() error {
+	if platform.ReleaseFile == "" {
+		return errors.New("community Windows build: download a new Windows package or rebuild from source")
+	}
 	r, err := latestRelease(context.Background())
 	if err != nil {
 		return err

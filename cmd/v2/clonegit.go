@@ -315,6 +315,9 @@ func tooLongName(name string) bool {
 // is longer than a filesystem holds. Like git, each check reads from where it starts to the end of p.
 // docs/decisions.md lists the rules.
 func gitWontCheckOut(p string, link bool) bool {
+	if !localPath(p) {
+		return true
+	}
 	for {
 		name, rest, deeper := strings.Cut(p, "/")
 		if name == "" || name == "." || name == ".." || tooLongName(name) || hfsDot(p, "git") || ntfsDotGit(p) ||
